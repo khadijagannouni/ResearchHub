@@ -32,3 +32,4 @@ networkx
 pytest
 httpx
 
+ftfy
