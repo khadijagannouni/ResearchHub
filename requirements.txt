@@ -1,0 +1,34 @@
+
+# Data processing
+numpy
+pandas
+scipy
+
+# Machine learning
+scikit-learn
+
+# Data visualization
+matplotlib
+seaborn
+
+# Jupyter
+jupyter
+ipykernel
+
+# Backend API
+fastapi
+uvicorn
+python-dotenv
+
+# Database
+sqlalchemy
+psycopg[binary]
+alembic
+
+# Research taxonomy
+networkx
+
+# Testing
+pytest
+httpx
+
