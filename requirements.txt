@@ -35,3 +35,6 @@ httpx
 ftfy
 
 implicit==0.7.3
+
+torch>=2.8,<3
+transformers>=4.57.6,<5
