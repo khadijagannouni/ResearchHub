@@ -33,3 +33,5 @@ pytest
 httpx
 
 ftfy
+
+implicit==0.7.3
