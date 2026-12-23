@@ -48,3 +48,13 @@ def database_health():
             status_code=503,
             detail="Database connection unavailable"
         )
+
+# ResearchHub authentication router
+from backend.app.auth import router as auth_router
+
+app.include_router(auth_router)
+
+# ResearchHub profile router
+from backend.app.profile import router as profile_router
+
+app.include_router(profile_router)
