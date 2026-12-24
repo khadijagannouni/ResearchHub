@@ -58,3 +58,18 @@ app.include_router(auth_router)
 from backend.app.profile import router as profile_router
 
 app.include_router(profile_router)
+
+# ResearchHub publications router
+from backend.app.publications import router as publications_router
+
+app.include_router(publications_router)
+
+# ResearchHub library router
+from backend.app.library import router as library_router
+
+app.include_router(library_router)
+
+# ResearchHub recommendations router
+from backend.app.recommendations import router as recommendations_router
+
+app.include_router(recommendations_router)
