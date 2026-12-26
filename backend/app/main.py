@@ -73,3 +73,8 @@ app.include_router(library_router)
 from backend.app.recommendations import router as recommendations_router
 
 app.include_router(recommendations_router)
+
+# ResearchHub publication access router
+from backend.app.publication_access import router as publication_access_router
+
+app.include_router(publication_access_router)

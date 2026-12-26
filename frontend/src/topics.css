@@ -1,0 +1,641 @@
+/* =========================================
+   RESEARCHHUB — TAXONOMY EXPLORER
+   ========================================= */
+
+.tax-page {
+  min-width: 0;
+}
+
+.tax-overview-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  padding: 22px 0;
+  margin-bottom: 25px;
+
+  border-top: 1px solid #d5e0d0;
+  border-bottom: 1px solid #d5e0d0;
+}
+
+.tax-overview-strip > div {
+  display: grid;
+  gap: 5px;
+  padding: 0 24px;
+  border-right: 1px solid #d5e0d0;
+}
+
+.tax-overview-strip > div:first-child {
+  padding-left: 0;
+}
+
+.tax-overview-strip > div:last-child {
+  border-right: 0;
+}
+
+.tax-overview-strip strong {
+  font-size: 34px;
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+  color: #203b30;
+}
+
+.tax-overview-strip span {
+  font-size: 12px;
+  color: #63766a;
+}
+
+.tax-explorer-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(260px, 1fr);
+
+  gap: 18px;
+  align-items: stretch;
+}
+
+
+/* IMMERSIVE RESEARCH MAP */
+
+.tax-map {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 26px;
+
+  border-radius: 12px;
+  border: 1px solid #416c57;
+
+  background:
+    radial-gradient(
+      ellipse at 55% 42%,
+      rgba(157, 190, 145, .28),
+      transparent 59%
+    ),
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(185, 210, 165, .2),
+      transparent 50%
+    ),
+    linear-gradient(
+      145deg,
+      #193b30,
+      #426c57
+    );
+
+  color: #f5f7ed;
+}
+
+.tax-map::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      #c6dfb408 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #c6dfb408 1px,
+      transparent 1px
+    );
+
+  background-size: 35px 35px;
+  pointer-events: none;
+}
+
+.tax-map-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.tax-overline {
+  display: block;
+
+  color: #d1e4c5;
+  font-weight: 600;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+
+  margin-bottom: 14px;
+}
+
+.tax-map-heading h2 {
+  font-size: clamp(22px, 2.6vw, 31px);
+  font-weight: 550;
+  letter-spacing: -.045em;
+
+  color: #f5f7ed;
+  margin: 0 0 9px;
+}
+
+.tax-map-heading p {
+  font-size: 11px;
+  color: #d6e5d4;
+  margin-bottom: 0;
+}
+
+.tax-map-counter {
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  gap: 4px;
+}
+
+.tax-map-counter strong {
+  color: #dcebbd;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+.tax-map-counter span {
+  color: #d1e4c5;
+  font-size: 10px;
+}
+
+.tax-graph {
+  position: relative;
+
+  width: 100%;
+  min-height: 400px;
+
+  flex: 1;
+  margin: 12px 0;
+}
+
+.tax-connections {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.tax-connections line {
+  transition:
+    stroke .25s ease,
+    stroke-opacity .25s ease,
+    stroke-width .25s ease;
+}
+
+.tax-graph-center {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 108px;
+  height: 108px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  background: #dcebbd;
+  color: #244737;
+
+  border-radius: 50%;
+  border: 1px solid #edf4da;
+
+  box-shadow:
+    0 0 0 8px #dcebbd0e,
+    0 0 45px #dcebbd25;
+}
+
+.tax-graph-center strong {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 550;
+  letter-spacing: -.065em;
+}
+
+.tax-graph-center span {
+  font-size: 8px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.tax-domain-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+
+  display: grid;
+  gap: 5px;
+
+  text-align: center;
+
+  width: 28%;
+  min-height: 83px;
+
+  padding: 10px 9px;
+
+  background: #294e40;
+  color: #f5f7ed;
+
+  border: 1px solid #a8c5a75c;
+  border-radius: 8px;
+
+  box-shadow:
+    0 6px 18px #10271f20;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease !important;
+}
+
+.tax-domain-node:hover {
+  background: #527861;
+  border-color: #dcebbd;
+}
+
+.tax-domain-node.active {
+  background: #dcebbd;
+  color: #203b30;
+
+  border-color: #edf4da;
+
+  box-shadow:
+    0 0 0 4px #dcebbd18,
+    0 8px 25px #10271f25;
+}
+
+.tax-domain-node:focus-visible {
+  outline-color: #edf4da !important;
+}
+
+.tax-node-index {
+  font-size: 9px;
+  font-weight: 550;
+  opacity: .7;
+}
+
+.tax-domain-node strong {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.tax-node-count {
+  font-size: 10px;
+  opacity: .8;
+}
+
+.tax-map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid #dcebbd22;
+
+  color: #d1e4c5;
+  font-size: 10px;
+}
+
+.tax-map-footer > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tax-legend-dot {
+  display: inline-block;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: #dcebbd;
+}
+
+
+/* SELECTED DOMAIN PANEL */
+
+.tax-topic-panel {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: 24px;
+
+  border-radius: 12px;
+  border: 1px solid #dce4d8;
+
+  background: #ffffffde;
+}
+
+.tax-topic-panel h2 {
+  font-size: 25px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.tax-domain-description {
+  font-size: 12px;
+  color: #63766a;
+  margin-bottom: 20px;
+}
+
+.tax-publication-count {
+  display: grid;
+  gap: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e9f0e3,
+      #f4f7ef
+    );
+
+  border: 1px solid #dce7d6;
+  border-radius: 8px;
+
+  padding: 19px;
+  margin-bottom: 23px;
+}
+
+.tax-publication-count > span {
+  font-size: 11px;
+  font-weight: 500;
+  color: #55735f;
+}
+
+.tax-publication-count strong {
+  font-size: 37px;
+  line-height: 1;
+  font-weight: 550;
+  color: #294e40;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tax-publication-count small {
+  color: #63766a;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.tax-count-error {
+  display: grid;
+  gap: 6px;
+  color: #923c2a;
+  font-size: 11px;
+}
+
+.tax-topic-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+}
+
+.tax-topic-heading h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.tax-topic-list {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+
+  max-height: 280px;
+  overflow-y: auto;
+
+  padding: 4px;
+  margin: -4px -4px 22px;
+}
+
+.tax-topic-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 11px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #50675a;
+
+  text-align: left;
+  font-size: 12px;
+}
+
+.tax-topic-item:hover {
+  background: #f0f4ec;
+}
+
+.tax-topic-item.active {
+  background: #e5eee0;
+  border-color: #dce7d6;
+  color: #294e40;
+  font-weight: 600;
+}
+
+.tax-topic-radio {
+  flex-shrink: 0;
+
+  width: 13px;
+  height: 13px;
+
+  border: 1px solid #a8bda4;
+  border-radius: 50%;
+}
+
+.tax-topic-item.active .tax-topic-radio {
+  border: 4px solid #426c57;
+  background: #dcebbd;
+}
+
+.tax-browse-button {
+  width: 100%;
+  margin-top: auto;
+
+  min-height: 44px;
+
+  justify-content: space-between;
+}
+
+
+/* TAXONOMY METHODOLOGY */
+
+.tax-method-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+
+  margin-top: 22px;
+  padding: 23px;
+
+  border: 1px solid #dce4d8;
+  border-radius: 9px;
+  background: #ffffff8c;
+}
+
+.tax-method-icon {
+  display: grid;
+  place-items: center;
+
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+
+  color: #426c57;
+  background: #dfe9d8;
+  border-radius: 8px;
+}
+
+.tax-method-note h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.tax-method-note p {
+  color: #63766a;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 1250px) {
+  .tax-explorer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tax-graph {
+    min-height: 435px;
+  }
+
+  .tax-domain-node {
+    max-width: 180px;
+  }
+
+  .tax-topic-list {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    max-height: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .tax-overview-strip {
+    padding: 16px 0;
+  }
+
+  .tax-overview-strip > div {
+    padding: 0 10px;
+  }
+
+  .tax-overview-strip strong {
+    font-size: 26px;
+  }
+
+  .tax-overview-strip span {
+    font-size: 10px;
+  }
+
+  .tax-map {
+    padding: 20px;
+  }
+
+  .tax-graph {
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+
+    min-height: 0;
+    margin: 24px 0;
+  }
+
+  .tax-connections {
+    display: none;
+  }
+
+  .tax-graph-center {
+    position: static;
+    transform: none;
+
+    grid-column: 1 / -1;
+
+    justify-self: center;
+
+    margin-bottom: 14px;
+  }
+
+  .tax-domain-node {
+    position: static;
+    transform: none;
+
+    width: 100%;
+    max-width: none;
+
+    min-height: 95px;
+  }
+
+  .tax-topic-panel {
+    padding: 20px;
+  }
+
+  .tax-topic-list {
+    grid-template-columns: 1fr;
+  }
+
+  .tax-method-note {
+    padding: 17px;
+    gap: 12px;
+  }
+
+  /* Preserve space for the fourth navigation icon. */
+
+  .ws-sidebar {
+    padding: 10px 9px;
+    gap: 6px;
+  }
+
+  .ws-navigation {
+    gap: 3px;
+  }
+
+  .ws-navigation button {
+    width: 36px;
+  }
+
+  .ws-settings {
+    width: 32px;
+  }
+}

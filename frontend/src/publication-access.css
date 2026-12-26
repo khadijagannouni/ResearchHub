@@ -1,0 +1,382 @@
+/* ========================================
+   RESEARCHHUB — PUBLICATION ACCESS
+   ======================================== */
+
+.publication-access {
+  padding: 22px;
+  margin: 26px 0;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #dce8d1,
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      #f3f7ef,
+      #e8efe3
+    );
+
+  border: 1px solid #d5e1ce;
+  border-radius: 10px;
+
+  color: #203b30;
+}
+
+.publication-access-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  margin-bottom: 18px;
+}
+
+.publication-access-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  background: #dce9d4;
+  color: #315a44;
+
+  border-radius: 8px;
+}
+
+.publication-access-heading h3 {
+  margin: 0 0 5px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.publication-access-heading p {
+  color: #50675a;
+  font-size: 12px;
+  margin: 0;
+}
+
+.publication-find-button,
+.publication-external-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+  min-height: 40px;
+  padding: 10px 15px;
+
+  border-radius: 6px;
+  border: 1px solid #294e40;
+
+  background: #294e40;
+  color: #f5f7ed;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+
+  text-decoration: none;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease;
+}
+
+.publication-find-button:hover:not(:disabled),
+.publication-external-link.primary:hover {
+  background: #173d30;
+  transform: translateY(-1px);
+}
+
+.publication-external-link {
+  background: #f8faf5;
+  border-color: #c8d8c3;
+  color: #294e40;
+}
+
+.publication-external-link.primary {
+  background: #294e40;
+  border-color: #294e40;
+  color: #f5f7ed;
+}
+
+.publication-external-link:hover {
+  background: #e1ebd9;
+}
+
+.publication-access-note {
+  margin: 15px 0 0;
+  color: #50675a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.publication-access-result {
+  padding-top: 15px;
+  border-top: 1px solid #d5e1ce;
+}
+
+.publication-access-result p {
+  color: #50675a;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.publication-metadata {
+  padding-top: 19px;
+  border-top: 1px solid #d5e1ce;
+}
+
+.publication-access-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #426c57;
+  font-size: 11px;
+  font-weight: 600;
+
+  margin-bottom: 15px;
+}
+
+.publication-status-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #789981;
+  border-radius: 50%;
+}
+
+.publication-metadata h4 {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  margin: 0 0 10px;
+
+  overflow-wrap: anywhere;
+}
+
+.publication-authors {
+  color: #50675a;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+
+.publication-bibliography {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: #63766a;
+  font-size: 12px;
+}
+
+.publication-doi {
+  font-size: 11px;
+  color: #50675a;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.publication-reading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 20px 0 10px;
+}
+
+.publication-citation {
+  margin-top: 20px;
+  padding: 17px;
+
+  background: #ffffff9c;
+  border: 1px solid #d5e1ce;
+  border-radius: 7px;
+}
+
+.publication-citation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  font-size: 12px;
+}
+
+.publication-citation p {
+  font-size: 12px;
+  color: #50675a;
+  line-height: 1.8;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.publication-citation > span {
+  font-size: 10px;
+  color: #63766a;
+}
+
+
+/* ARTICLE READER */
+
+.publication-reader {
+  margin-top: 24px;
+
+  padding: 28px;
+
+  background: #fff;
+  border: 1px solid #d5e1ce;
+  border-radius: 9px;
+
+  animation: ws-arrival .35s ease both;
+}
+
+.publication-reader-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.publication-reader-header h3 {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.publication-reader-header button {
+  flex-shrink: 0;
+}
+
+.publication-reader-label {
+  display: block;
+
+  color: #789981;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  margin-bottom: 10px;
+}
+
+.publication-reader-notice {
+  padding: 12px 15px;
+  margin: 19px 0 26px;
+
+  background: #eef3e9;
+  color: #50675a;
+
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.publication-reader-body {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #34483b;
+
+  overflow-wrap: anywhere;
+}
+
+.publication-reader-body h4 {
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+
+  color: #203b30;
+
+  margin: 30px 0 14px;
+  padding-top: 19px;
+
+  border-top: 1px solid #e2e9df;
+}
+
+.publication-reader-body p {
+  margin: 0 0 15px;
+  line-height: 1.9;
+}
+
+.publication-reader-body .reader-block-caption {
+  padding: 12px;
+
+  background: #f3f6ef;
+  border-radius: 5px;
+
+  color: #50675a;
+  font-size: 12px;
+}
+
+.publication-reader-body .reader-block-table_row {
+  padding: 7px 10px;
+
+  border-bottom: 1px solid #e2e9df;
+
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.publication-reader-footer {
+  padding-top: 22px;
+  margin-top: 28px;
+
+  border-top: 1px solid #d5e1ce;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.publication-reader-footer p {
+  width: 100%;
+  font-size: 11px;
+  color: #63766a;
+}
+
+.publication-access a:focus-visible {
+  outline: 2px solid #789981;
+  outline-offset: 4px;
+}
+
+@media (max-width: 620px) {
+  .publication-access {
+    padding: 17px;
+  }
+
+  .publication-reader {
+    padding: 18px;
+  }
+
+  .publication-reader-header {
+    flex-wrap: wrap;
+  }
+
+  .publication-reader-header h3 {
+    font-size: 20px;
+  }
+
+  .publication-reading-actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .publication-reader,
+  .publication-access * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

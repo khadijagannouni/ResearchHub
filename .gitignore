@@ -46,3 +46,8 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Browser test artifacts
+frontend/playwright-report/
+frontend/test-results/
+frontend/playwright/.cache/
