@@ -1,4 +1,4 @@
-import Dashboard from './Workspace'
+import Dashboard from './WorkspaceWithAssistant'
 
 import LandingPage, {
   FieldArt,

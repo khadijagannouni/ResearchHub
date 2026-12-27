@@ -78,3 +78,9 @@ app.include_router(recommendations_router)
 from backend.app.publication_access import router as publication_access_router
 
 app.include_router(publication_access_router)
+
+
+# ResearchHub conversational assistant API
+from backend.app.assistant import router as assistant_router
+
+app.include_router(assistant_router)
